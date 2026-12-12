@@ -29,7 +29,7 @@ from warnings import warn
 from .async_memory import (AsyncMemory, MemoryAsyncReadOnly,
                            MemoryAsyncReadWrite, MemoryAsyncWriteOnly,
                            ReadableAsyncMemory, WritableAsyncMemory)
-from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType,
+from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType, EnumFieldType,
                          _FieldReadOnlyFramework, _FieldWriteOnlyFramework)
 from .base_register import BaseReg, BaseRegArray, RegisterWriteVerifyError
 from .callbacks import AsyncCallbackSet
@@ -1317,7 +1317,7 @@ class FieldAsyncReadWrite(FieldAsyncReadOnly[FieldType], FieldAsyncWriteOnly[Fie
         return cast(RegAsyncReadWrite, self.parent)
 
 
-class FieldEnumAsyncReadWrite(FieldAsyncReadWrite[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumAsyncReadWrite(FieldAsyncReadWrite[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for an async read/write register field with an enumerated value
     """
@@ -1333,14 +1333,14 @@ class FieldEnumAsyncReadWrite(FieldAsyncReadWrite[FieldType], FieldEnum[FieldTyp
         return cast(RegAsyncReadWrite, self.parent)
 
 
-class FieldEnumAsyncReadOnly(FieldAsyncReadOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumAsyncReadOnly(FieldAsyncReadOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for an async read only register field with an enumerated value
     """
     __slots__: list[str] = []
 
 
-class FieldEnumAsyncWriteOnly(FieldAsyncWriteOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumAsyncWriteOnly(FieldAsyncWriteOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for an async write only register field with an enumerated value
     """

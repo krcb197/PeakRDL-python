@@ -25,7 +25,7 @@ from collections.abc import Generator, Iterable, Iterator
 from contextlib import contextmanager
 from typing import Optional, TypeVar, Union, cast
 
-from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType,
+from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType, EnumFieldType,
                          _FieldReadOnlyFramework, _FieldWriteOnlyFramework)
 from .base_register import BaseReg, BaseRegArray, RegisterWriteVerifyError
 from .callbacks import NormalCallbackSet
@@ -1238,7 +1238,7 @@ class FieldReadWrite(FieldReadOnly[FieldType], FieldWriteOnly[FieldType], ABC):
         return cast(RegReadWrite, self.parent)
 
 
-class FieldEnumReadWrite(FieldReadWrite[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumReadWrite(FieldReadWrite[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for a read/write register field with an enumerated value
     """
@@ -1254,14 +1254,14 @@ class FieldEnumReadWrite(FieldReadWrite[FieldType], FieldEnum[FieldType], ABC):
         return cast(RegReadWrite, self.parent)
 
 
-class FieldEnumReadOnly(FieldReadOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumReadOnly(FieldReadOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for a read only register field with an enumerated value
     """
     __slots__: list[str] = []
 
 
-class FieldEnumWriteOnly(FieldWriteOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumWriteOnly(FieldWriteOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for a write only register field with an enumerated value
     """
