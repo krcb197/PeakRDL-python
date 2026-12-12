@@ -412,7 +412,7 @@ class AddressMapArray(NodeArray[AddressMapArrayElementType], ABC):
 
 # pylint: disable-next=invalid-name
 AsyncAddressMapArrayElementType = TypeVar('AsyncAddressMapArrayElementType', bound=AsyncAddressMap)
-class AsyncAddressMapArray(NodeArray[AsyncAddressMap], ABC):
+class AsyncAddressMapArray(NodeArray[AsyncAddressMapArrayElementType], ABC):
     """
     base class for a array of address maps
     """
@@ -545,7 +545,7 @@ class AsyncRegFile(AsyncSection, ABC):
 
 # pylint: disable-next=invalid-name
 RegFileArrayElementType = TypeVar('RegFileArrayElementType', bound=RegFile)
-class RegFileArray(NodeArray[RegFile], ABC):
+class RegFileArray(NodeArray[RegFileArrayElementType], ABC):
     """
     base class for a array of register files
     """
@@ -571,7 +571,7 @@ class RegFileArray(NodeArray[RegFile], ABC):
 
 # pylint: disable-next=invalid-name
 AsyncRegFileArrayElementType = TypeVar('AsyncRegFileArrayElementType', bound=AsyncRegFile)
-class AsyncRegFileArray(NodeArray[AsyncRegFile], ABC):
+class AsyncRegFileArray(NodeArray[AsyncRegFileArrayElementType], ABC):
     """
     base class for a array of register files
     """
