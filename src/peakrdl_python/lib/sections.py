@@ -115,7 +115,7 @@ class Section(BaseSection, ABC):
         return filter(is_readable, self.get_registers(unroll=unroll))
 
     @overload
-    def get_registers(self, unroll: Literal[True]) -> Iterator[Union[Reg]]:
+    def get_registers(self, unroll: Literal[True]) -> Iterator[Reg]:
         ...
 
     @overload
@@ -215,7 +215,7 @@ class AddressMap(Section, ABC):
 
 
     @property
-    def _callbacks(self) -> Union[NormalCallbackSet,]:
+    def _callbacks(self) -> NormalCallbackSet:
         # pylint: disable=protected-access
         if self.parent is None:
             return self.__callbacks
@@ -267,7 +267,7 @@ class AsyncSection(BaseSection, ABC):
         return filter(is_readable, self.get_registers(unroll=unroll))
 
     @overload
-    def get_registers(self, unroll: Literal[True]) -> Iterator[Union[AsyncReg]]:
+    def get_registers(self, unroll: Literal[True]) -> Iterator[AsyncReg]:
         ...
 
     @overload

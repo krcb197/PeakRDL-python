@@ -86,7 +86,7 @@ class AsyncReg(BaseReg,
                          inst_name=inst_name, parent=parent)
 
     @property
-    def _callbacks(self) -> Union[AsyncCallbackSet]:
+    def _callbacks(self) -> AsyncCallbackSet:
         # pylint: disable=protected-access
         if self.parent is None:
             raise RuntimeError('Parent must be set')
