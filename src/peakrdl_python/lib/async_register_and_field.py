@@ -944,7 +944,7 @@ class AsyncRegArray(BaseRegArray[AsyncRegArrayElementType], ABC):
 # pylint: disable-next=invalid-name
 RegAsyncReadOnlyArrayElementType = TypeVar('RegAsyncReadOnlyArrayElementType',
                                            bound=RegAsyncReadOnly)
-class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnly], ABC):
+class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnlyArrayElementType], ABC):
     """
     base class for a array of async read only registers
     """
