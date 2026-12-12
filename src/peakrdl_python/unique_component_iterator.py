@@ -18,6 +18,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 The methods for building the main iterator that is used in the templates for building the
 code.
 """
+import sys
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from itertools import filterfalse
@@ -38,6 +39,15 @@ from .systemrdl_node_utility_functions import (HideNodeCallback,
                                                get_reg_accesswidth,
                                                get_reg_regwidth,
                                                get_reg_writable_fields)
+
+# same bit of code exists in base so flags as duplicate
+# pylint: disable=duplicate-code
+if sys.version_info >= (3, 10):
+    # type guarding was introduced in python 3.10
+    from typing import TypeGuard
+else:
+    from typing_extensions import TypeGuard
+# pylint: enable=duplicate-code
 
 
 @dataclass(frozen=True)
@@ -544,17 +554,21 @@ class UniqueComponents(RDLListener):
         """
         Iterator though all the unique register nodes
         """
-        yield from filter(
-            lambda component: isinstance(component, PeakRDLPythonUniqueRegisterComponents),
-            self.nodes.values())
+        def is_reg_component(node: PeakRDLPythonUniqueComponents) -> \
+                TypeGuard[PeakRDLPythonUniqueRegisterComponents]:
+            return isinstance(node, PeakRDLPythonUniqueRegisterComponents)
+
+        yield from filter(is_reg_component, self.nodes.values())
 
     def memory_nodes(self) -> Iterator[PeakRDLPythonUniqueMemoryComponents]:
         """
         Iterator though all the unique memory nodes
         """
-        yield from filter(
-            lambda component: isinstance(component, PeakRDLPythonUniqueMemoryComponents),
-            self.nodes.values())
+        def is_mem_component(node: PeakRDLPythonUniqueComponents) -> \
+                TypeGuard[PeakRDLPythonUniqueMemoryComponents]:
+            return isinstance(node, PeakRDLPythonUniqueMemoryComponents)
+
+        yield from filter(is_mem_component, self.nodes.values())
 
     def enum_hash(self, enum: UserEnumMeta) -> int:
         """
