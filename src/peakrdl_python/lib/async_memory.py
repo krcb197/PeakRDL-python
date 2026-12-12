@@ -22,7 +22,7 @@ memories
 import sys
 from abc import ABC
 from collections.abc import Iterable, Iterator
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING, Optional, Union, TypeVar
 
 from .base import IterationClassification, NodeArray
 from .callbacks import AsyncCallbackSet
@@ -306,7 +306,9 @@ class MemoryAsyncReadWrite(MemoryAsyncReadOnly, MemoryAsyncWriteOnly, ABC):
 
     __slots__: list[str] = []
 
-class MemoryAsyncReadOnlyArray(NodeArray[MemoryAsyncReadOnly], ABC):
+MemoryAsyncReadOnlyArrayElementType = TypeVar('MemoryAsyncReadOnlyArrayElementType',
+                                              bound=MemoryAsyncReadOnly)
+class MemoryAsyncReadOnlyArray(NodeArray[MemoryAsyncReadOnlyArrayElementType], ABC):
     """
     base class for a array of asynchronous read only memories
     """
@@ -321,7 +323,7 @@ class MemoryAsyncReadOnlyArray(NodeArray[MemoryAsyncReadOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[MemoryAsyncReadOnly, ...]]] = None):
+                 tuple[MemoryAsyncReadOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, AsyncAddressMap):
             raise TypeError(f'parent should be either AsyncAddressMap got {type(parent)}')
@@ -330,8 +332,9 @@ class MemoryAsyncReadOnlyArray(NodeArray[MemoryAsyncReadOnly], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
-
-class MemoryAsyncWriteOnlyArray(NodeArray[MemoryAsyncWriteOnly], ABC):
+MemoryAsyncWriteOnlyArrayElementType = TypeVar('MemoryAsyncWriteOnlyArrayElementType',
+                                              bound=MemoryAsyncWriteOnly)
+class MemoryAsyncWriteOnlyArray(NodeArray[MemoryAsyncWriteOnlyArrayElementType], ABC):
     """
     base class for a array of asynchronous write only memories
     """
@@ -346,7 +349,7 @@ class MemoryAsyncWriteOnlyArray(NodeArray[MemoryAsyncWriteOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[MemoryAsyncWriteOnly, ...]]] = None):
+                 tuple[MemoryAsyncWriteOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, AsyncAddressMap):
             raise TypeError(f'parent should be either AsyncAddressMap got {type(parent)}')
@@ -356,8 +359,9 @@ class MemoryAsyncWriteOnlyArray(NodeArray[MemoryAsyncWriteOnly], ABC):
                          stride=stride, dimensions=dimensions,
                          elements=elements)
 
-
-class MemoryAsyncReadWriteArray(NodeArray[MemoryAsyncReadWrite], ABC):
+MemoryAsyncReadWriteArrayElementType = TypeVar('MemoryAsyncReadWriteArrayElementType',
+                                              bound=MemoryAsyncReadWrite)
+class MemoryAsyncReadWriteArray(NodeArray[MemoryAsyncReadWriteArrayElementType], ABC):
     """
     base class for a array of asynchronous read and write memories
     """
@@ -372,7 +376,7 @@ class MemoryAsyncReadWriteArray(NodeArray[MemoryAsyncReadWrite], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[MemoryAsyncReadWrite, ...]]] = None):
+                 tuple[MemoryAsyncReadWriteArrayElementType, ...]]] = None):
 
         if not isinstance(parent, AsyncAddressMap):
             raise TypeError(f'parent should be either AsyncAddressMap got {type(parent)}')

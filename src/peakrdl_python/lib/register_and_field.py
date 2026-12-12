@@ -882,8 +882,8 @@ class RegReadWrite(RegReadOnly, __RegWritable, ABC):
 ReadableRegister = Union[RegReadOnly, RegReadWrite]
 WritableRegister = Union[RegWriteOnly, RegReadWrite]
 
-
-class RegReadOnlyArray(RegArray[RegReadOnly], ABC):
+RegReadOnlyArrayElementType= TypeVar('RegReadOnlyArrayElementType', bound=RegReadOnly)
+class RegReadOnlyArray(RegArray[RegReadOnlyArrayElementType], ABC):
     """
     base class for a array of read only registers
     """
@@ -897,7 +897,7 @@ class RegReadOnlyArray(RegArray[RegReadOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                    tuple[RegReadOnly, ...]]] = None):
+                                    tuple[RegReadOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (RegFile, AddressMap, MemoryReadOnly, MemoryReadWrite)):
             raise TypeError('parent should be either RegFile, AddressMap, '
@@ -932,8 +932,8 @@ class RegReadOnlyArray(RegArray[RegReadOnly], ABC):
         # pylint: disable=duplicate-code
         return False
 
-
-class RegWriteOnlyArray(RegArray[RegWriteOnly], ABC):
+RegWriteOnlyArrayElementType= TypeVar('RegWriteOnlyArrayElementType', bound=RegWriteOnly)
+class RegWriteOnlyArray(RegArray[RegWriteOnlyArrayElementType], ABC):
     """
     base class for a array of write only registers
     """
@@ -947,7 +947,7 @@ class RegWriteOnlyArray(RegArray[RegWriteOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                          tuple[RegWriteOnly, ...]]] = None):
+                                          tuple[RegWriteOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (RegFile, AddressMap, MemoryWriteOnly, MemoryReadWrite)):
             raise TypeError('parent should be either RegFile, AddressMap, MemoryWriteOnly, '
@@ -982,7 +982,7 @@ class RegWriteOnlyArray(RegArray[RegWriteOnly], ABC):
         # pylint: disable=duplicate-code
         return True
 
-
+RegReadWriteArrayElementType = TypeVar('RegReadWriteArrayElementType', bound=RegReadWrite)
 class RegReadWriteArray(RegArray[RegReadWrite], ABC):
     """
     base class for a array of read and write registers
@@ -997,7 +997,7 @@ class RegReadWriteArray(RegArray[RegReadWrite], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                          tuple[RegReadWrite, ...]]] = None):
+                                          tuple[RegReadWriteArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (RegFile, AddressMap, MemoryReadWrite)):
             raise TypeError('parent should be either RegFile, AddressMap, MemoryReadWrite '
