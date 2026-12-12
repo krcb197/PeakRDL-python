@@ -508,7 +508,7 @@ class NodeArray(Base, Sequence[NodeArrayElementType]):
                 index = self.__element_indices.index(item)
                 return self.__elements[index]
 
-            unpack_index_set = []
+            unpack_index_set: list[Union[tuple[int], range]] = []
             for axis, sub_index in enumerate(item):
                 if isinstance(sub_index, int):
                     if not 0 <= sub_index < self.dimensions[axis]:
