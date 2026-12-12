@@ -27,7 +27,7 @@ class ReadCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods
     def __call__(self, addr: int, width: int, accesswidth: int) -> int:
-        pass
+        ...
 
 
 class WriteCallback(Protocol):
@@ -36,7 +36,7 @@ class WriteCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods
     def __call__(self, addr: int, width: int, accesswidth: int, data: int) -> None:
-        pass
+        ...
 
 class ReadBlockCallback(Protocol):
     """
@@ -44,7 +44,7 @@ class ReadBlockCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods
     def __call__(self, addr: int, width: int, accesswidth: int, length: int) -> list[int]:
-        pass
+        ...
 
 
 class WriteBlockCallback(Protocol):
@@ -53,7 +53,7 @@ class WriteBlockCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods
     def __call__(self, addr: int, width: int, accesswidth: int, data: list[int]) -> None:
-        pass
+        ...
 
 class AsyncReadCallback(Protocol):
     """
@@ -61,7 +61,7 @@ class AsyncReadCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods,unexpected-special-method-signature
     async def __call__(self, addr: int, width: int, accesswidth: int) -> int:
-        pass
+        ...
 
 
 class AsyncWriteCallback(Protocol):
@@ -79,7 +79,7 @@ class AsyncReadBlockCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods,unexpected-special-method-signature
     async def __call__(self, addr: int, width: int, accesswidth: int, length: int) -> list[int]:
-        pass
+        ...
 
 class AsyncWriteBlockCallback(Protocol):
     """
@@ -87,7 +87,7 @@ class AsyncWriteBlockCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods,unexpected-special-method-signature
     async def __call__(self, addr: int, width: int, accesswidth: int, data: list[int]) -> None:
-        pass
+        ...
 
 
 class NormalCallbackSet():

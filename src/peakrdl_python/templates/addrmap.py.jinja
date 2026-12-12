@@ -190,7 +190,7 @@ class {{node.python_class_name}}({% if asyncoutput %}Async{% endif %}RegFile):
     {{ node_children_iterator(node) }}
 
      {%- if node.instance.is_array %}
-class {{node.python_class_name}}_array({% if asyncoutput %}Async{% endif %}RegFileArray):
+class {{node.python_class_name}}_array({% if asyncoutput %}Async{% endif %}RegFileArray[{{node.python_class_name}}]):
     """
     Class to represent a regfile array in the register model
 
@@ -199,7 +199,7 @@ class {{node.python_class_name}}_array({% if asyncoutput %}Async{% endif %}RegFi
     __slots__: list[str] = []
 
     @property
-    def _element_datatype(self) -> Type[{% if asyncoutput %}Async{% endif %}RegFile]:
+    def _element_datatype(self) -> Type[{{node.python_class_name}}]:
         return {{node.python_class_name}}
     {%- endif %}
 {%- endmacro %}
@@ -263,7 +263,7 @@ class {{node.python_class_name}}({% if asyncoutput %}Async{% endif %}AddressMap)
     {{ node_children_iterator(node) }}
 
     {%- if node.instance.is_array %}
-class {{node.python_class_name}}_array({% if asyncoutput %}Async{% endif %}AddressMapArray):
+class {{node.python_class_name}}_array({% if asyncoutput %}Async{% endif %}AddressMapArray[{{node.python_class_name}}]):
     """
     Class to represent a addrmap array in the register model
 
@@ -272,7 +272,7 @@ class {{node.python_class_name}}_array({% if asyncoutput %}Async{% endif %}Addre
     __slots__: list[str] = []
 
     @property
-    def _element_datatype(self) -> Type[{% if asyncoutput %}Async{% endif %}AddressMap]:
+    def _element_datatype(self) -> Type[{{node.python_class_name}}]:
         return {{node.python_class_name}}
     {%- endif %}
 {%- endmacro %}

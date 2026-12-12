@@ -25,7 +25,7 @@ from collections.abc import Generator, Iterable, Iterator
 from contextlib import contextmanager
 from typing import Optional, TypeVar, Union, cast
 
-from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType,
+from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType, EnumFieldType,
                          _FieldReadOnlyFramework, _FieldWriteOnlyFramework)
 from .base_register import BaseReg, BaseRegArray, RegisterWriteVerifyError
 from .callbacks import NormalCallbackSet
@@ -882,8 +882,9 @@ class RegReadWrite(RegReadOnly, __RegWritable, ABC):
 ReadableRegister = Union[RegReadOnly, RegReadWrite]
 WritableRegister = Union[RegWriteOnly, RegReadWrite]
 
-
-class RegReadOnlyArray(RegArray[RegReadOnly], ABC):
+# pylint: disable-next=invalid-name
+RegReadOnlyArrayElementType= TypeVar('RegReadOnlyArrayElementType', bound=RegReadOnly)
+class RegReadOnlyArray(RegArray[RegReadOnlyArrayElementType], ABC):
     """
     base class for a array of read only registers
     """
@@ -897,7 +898,7 @@ class RegReadOnlyArray(RegArray[RegReadOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                    tuple[RegReadOnly, ...]]] = None):
+                                    tuple[RegReadOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (RegFile, AddressMap, MemoryReadOnly, MemoryReadWrite)):
             raise TypeError('parent should be either RegFile, AddressMap, '
@@ -932,8 +933,9 @@ class RegReadOnlyArray(RegArray[RegReadOnly], ABC):
         # pylint: disable=duplicate-code
         return False
 
-
-class RegWriteOnlyArray(RegArray[RegWriteOnly], ABC):
+# pylint: disable-next=invalid-name
+RegWriteOnlyArrayElementType= TypeVar('RegWriteOnlyArrayElementType', bound=RegWriteOnly)
+class RegWriteOnlyArray(RegArray[RegWriteOnlyArrayElementType], ABC):
     """
     base class for a array of write only registers
     """
@@ -947,7 +949,7 @@ class RegWriteOnlyArray(RegArray[RegWriteOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                          tuple[RegWriteOnly, ...]]] = None):
+                                          tuple[RegWriteOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (RegFile, AddressMap, MemoryWriteOnly, MemoryReadWrite)):
             raise TypeError('parent should be either RegFile, AddressMap, MemoryWriteOnly, '
@@ -982,8 +984,9 @@ class RegWriteOnlyArray(RegArray[RegWriteOnly], ABC):
         # pylint: disable=duplicate-code
         return True
 
-
-class RegReadWriteArray(RegArray[RegReadWrite], ABC):
+# pylint: disable-next=invalid-name
+RegReadWriteArrayElementType = TypeVar('RegReadWriteArrayElementType', bound=RegReadWrite)
+class RegReadWriteArray(RegArray[RegReadWriteArrayElementType], ABC):
     """
     base class for a array of read and write registers
     """
@@ -997,7 +1000,7 @@ class RegReadWriteArray(RegArray[RegReadWrite], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                          tuple[RegReadWrite, ...]]] = None):
+                                          tuple[RegReadWriteArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (RegFile, AddressMap, MemoryReadWrite)):
             raise TypeError('parent should be either RegFile, AddressMap, MemoryReadWrite '
@@ -1235,7 +1238,7 @@ class FieldReadWrite(FieldReadOnly[FieldType], FieldWriteOnly[FieldType], ABC):
         return cast(RegReadWrite, self.parent)
 
 
-class FieldEnumReadWrite(FieldReadWrite[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumReadWrite(FieldReadWrite[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for a read/write register field with an enumerated value
     """
@@ -1251,14 +1254,14 @@ class FieldEnumReadWrite(FieldReadWrite[FieldType], FieldEnum[FieldType], ABC):
         return cast(RegReadWrite, self.parent)
 
 
-class FieldEnumReadOnly(FieldReadOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumReadOnly(FieldReadOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for a read only register field with an enumerated value
     """
     __slots__: list[str] = []
 
 
-class FieldEnumWriteOnly(FieldWriteOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumWriteOnly(FieldWriteOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for a write only register field with an enumerated value
     """

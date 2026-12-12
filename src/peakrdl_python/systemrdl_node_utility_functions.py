@@ -38,7 +38,7 @@ class HideNodeCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods
     def __call__(self, node: Node) -> bool:
-        pass
+        ...
 
 class ShowUDPCallback(Protocol):
     """
@@ -47,7 +47,7 @@ class ShowUDPCallback(Protocol):
     """
     # pylint: disable=too-few-public-methods
     def __call__(self, udp_name: str) -> bool:
-        pass
+        ...
 
 
 def hide_based_on_property(node: Node, show_hidden: bool) -> bool:

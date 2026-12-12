@@ -24,7 +24,7 @@ from __future__ import annotations
 import sys
 from abc import ABC, abstractmethod
 from collections.abc import Iterable, Iterator
-from typing import TYPE_CHECKING, Literal, Optional, Union, overload
+from typing import TYPE_CHECKING, Literal, Optional, Union, overload, TypeVar
 
 from .base import IterationClassification, Node, NodeArray
 from .callbacks import AsyncCallbackSet, NormalCallbackSet
@@ -115,7 +115,7 @@ class Section(BaseSection, ABC):
         return filter(is_readable, self.get_registers(unroll=unroll))
 
     @overload
-    def get_registers(self, unroll: Literal[True]) -> Iterator[Union[Reg]]:
+    def get_registers(self, unroll: Literal[True]) -> Iterator[Reg]:
         ...
 
     @overload
@@ -215,7 +215,7 @@ class AddressMap(Section, ABC):
 
 
     @property
-    def _callbacks(self) -> Union[NormalCallbackSet,]:
+    def _callbacks(self) -> NormalCallbackSet:
         # pylint: disable=protected-access
         if self.parent is None:
             return self.__callbacks
@@ -267,7 +267,7 @@ class AsyncSection(BaseSection, ABC):
         return filter(is_readable, self.get_registers(unroll=unroll))
 
     @overload
-    def get_registers(self, unroll: Literal[True]) -> Iterator[Union[AsyncReg]]:
+    def get_registers(self, unroll: Literal[True]) -> Iterator[AsyncReg]:
         ...
 
     @overload
@@ -384,9 +384,9 @@ class AsyncAddressMap(AsyncSection, ABC):
 
         raise TypeError(f'unhandled parent callback type: {type(self.parent._callbacks)}')
 
-
-
-class AddressMapArray(NodeArray[AddressMap], ABC):
+# pylint: disable-next=invalid-name
+AddressMapArrayElementType = TypeVar('AddressMapArrayElementType', bound=AddressMap)
+class AddressMapArray(NodeArray[AddressMapArrayElementType], ABC):
     """
     base class for a array of address maps
     """
@@ -401,7 +401,7 @@ class AddressMapArray(NodeArray[AddressMap], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[AddressMap, ...]]] = None):
+                 tuple[AddressMapArrayElementType, ...]]] = None):
 
         if not isinstance(parent, AddressMap):
             raise TypeError(f'parent should be AddressMap got {type(parent)}')
@@ -410,8 +410,9 @@ class AddressMapArray(NodeArray[AddressMap], ABC):
                          parent=parent, address=address, stride=stride,
                          dimensions=dimensions, elements=elements)
 
-
-class AsyncAddressMapArray(NodeArray[AsyncAddressMap], ABC):
+# pylint: disable-next=invalid-name
+AsyncAddressMapArrayElementType = TypeVar('AsyncAddressMapArrayElementType', bound=AsyncAddressMap)
+class AsyncAddressMapArray(NodeArray[AsyncAddressMapArrayElementType], ABC):
     """
     base class for a array of address maps
     """
@@ -426,7 +427,7 @@ class AsyncAddressMapArray(NodeArray[AsyncAddressMap], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[AsyncAddressMap, ...]]] = None):
+                 tuple[AsyncAddressMapArrayElementType, ...]]] = None):
 
         if not isinstance(parent, AsyncAddressMap):
             raise TypeError(f'parent should be AsyncAddressMap got {type(parent)}')
@@ -542,8 +543,9 @@ class AsyncRegFile(AsyncSection, ABC):
 
         raise TypeError(f'unhandled parent callback type: {type(self.parent._callbacks)}')
 
-
-class RegFileArray(NodeArray[RegFile], ABC):
+# pylint: disable-next=invalid-name
+RegFileArrayElementType = TypeVar('RegFileArrayElementType', bound=RegFile)
+class RegFileArray(NodeArray[RegFileArrayElementType], ABC):
     """
     base class for a array of register files
     """
@@ -558,7 +560,7 @@ class RegFileArray(NodeArray[RegFile], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[RegFile, ...]]] = None):
+                 tuple[RegFileArrayElementType, ...]]] = None):
 
 
         if not isinstance(parent, (AddressMap,RegFile)):
@@ -567,8 +569,9 @@ class RegFileArray(NodeArray[RegFile], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
-
-class AsyncRegFileArray(NodeArray[AsyncRegFile], ABC):
+# pylint: disable-next=invalid-name
+AsyncRegFileArrayElementType = TypeVar('AsyncRegFileArrayElementType', bound=AsyncRegFile)
+class AsyncRegFileArray(NodeArray[AsyncRegFileArrayElementType], ABC):
     """
     base class for a array of register files
     """
@@ -583,7 +586,7 @@ class AsyncRegFileArray(NodeArray[AsyncRegFile], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[AsyncRegFile, ...]]] = None):
+                 tuple[AsyncRegFileArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (AsyncAddressMap,AsyncRegFile)):
             raise TypeError(f'parent should be either AsyncAddressMap or AsyncRegFile '

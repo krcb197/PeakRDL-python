@@ -27,7 +27,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterator, Sequence
 from enum import Enum, IntEnum, auto
 from itertools import product
-from typing import Any, Optional, TypeVar, Union
+from typing import Any, Optional, TypeVar, Union, overload
 
 from .callbacks import CallbackSet
 
@@ -433,8 +433,30 @@ class NodeArray(Base, Sequence[NodeArrayElementType]):
                               dimensions=self.dimensions,
                               elements=elements)
 
-    def __getitem__(self, item):  # type: ignore[no-untyped-def]
+    @overload
+    def __getitem__(self, item: int) -> NodeArrayElementType:
+        ...
+
+    @overload
+    def __getitem__(self, item: slice) -> NodeArray[NodeArrayElementType]:
+        ...
+
+    @overload
+    def __getitem__(self, item: tuple[int, ...]) -> NodeArrayElementType:
+        ...
+
+    @overload
+    def __getitem__(
+            self, item: tuple[Union[int, slice], ...]
+    ) -> Union[NodeArrayElementType, NodeArray[NodeArrayElementType]]:
+        ...
+
+    def __getitem__( self, item: Union[int, slice, tuple[Union[int, slice], ...]]) -> \
+            Union[NodeArrayElementType, NodeArray[NodeArrayElementType]]:
         if len(self.dimensions) > 1:
+            if not isinstance(item, tuple):
+                raise IndexError('item should be a tuple for a multidimensional '
+                                 f'array but got {type(item)}')
             return self.__getitem_nd(item)
 
         if isinstance(item, tuple):
@@ -459,7 +481,17 @@ class NodeArray(Base, Sequence[NodeArrayElementType]):
 
         raise TypeError(f'Array index must either being an int or a slice, got {type(item)}')
 
-    def __getitem_nd(self, item): # type: ignore[no-untyped-def]
+    @overload
+    def __getitem_nd(self, item: tuple[int, ...]) -> NodeArrayElementType:
+        ...
+
+    @overload
+    def __getitem_nd(self, item: tuple[Union[int, slice], ...]) -> \
+            Union[NodeArrayElementType, NodeArray[NodeArrayElementType]]:
+        ...
+
+    def __getitem_nd(self, item: tuple[Union[int, slice], ...]) -> \
+            Union[NodeArrayElementType, NodeArray[NodeArrayElementType]]:
 
         if isinstance(item, tuple):
 
@@ -476,7 +508,7 @@ class NodeArray(Base, Sequence[NodeArrayElementType]):
                 index = self.__element_indices.index(item)
                 return self.__elements[index]
 
-            unpack_index_set = []
+            unpack_index_set: list[Union[tuple[int], range]] = []
             for axis, sub_index in enumerate(item):
                 if isinstance(sub_index, int):
                     if not 0 <= sub_index < self.dimensions[axis]:

@@ -495,15 +495,16 @@ class _FieldWriteOnlyFramework(Field[FieldType], ABC):
 
         return self._register_bits(int_value=int_value)
 
-
-class FieldEnum(Field[FieldType], ABC):
+# pylint: disable-next=invalid-name
+EnumFieldType = TypeVar('EnumFieldType', bound=SystemRDLEnum)
+class FieldEnum(Field[EnumFieldType], ABC):
     """
     class for a register field with an enumerated value
     """
     __slots__: list[str] = []
 
     @property
-    def enum_cls(self) -> type[FieldType]:
+    def enum_cls(self) -> type[EnumFieldType]:
         """
         The enumeration class for this field
         """

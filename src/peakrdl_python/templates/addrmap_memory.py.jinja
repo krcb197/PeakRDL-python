@@ -112,7 +112,7 @@ class {{node.python_class_name}}({{node.base_class(asyncoutput)}}):
     {{ universal_properties(node.instance) }}
 
     {%- if node.instance.is_array %}
-class {{node.python_class_name}}_array({{node.base_class(asyncoutput)}}Array):
+class {{node.python_class_name}}_array({{node.base_class(asyncoutput)}}Array[{{node.python_class_name}}]):
     """
     Class to represent a memory array in the register model
 
@@ -121,7 +121,7 @@ class {{node.python_class_name}}_array({{node.base_class(asyncoutput)}}Array):
     __slots__: list[str] = []
 
     @property
-    def _element_datatype(self) -> Type[{{node.base_class(asyncoutput)}}]:
+    def _element_datatype(self) -> Type[{{node.python_class_name}}]:
         return {{node.python_class_name}}
 
     {{ universal_properties(node.instance) }}

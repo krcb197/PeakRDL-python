@@ -29,7 +29,7 @@ from warnings import warn
 from .async_memory import (AsyncMemory, MemoryAsyncReadOnly,
                            MemoryAsyncReadWrite, MemoryAsyncWriteOnly,
                            ReadableAsyncMemory, WritableAsyncMemory)
-from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType,
+from .base_field import (FieldEnum, FieldMiscProps, FieldSizeProps, FieldType, EnumFieldType,
                          _FieldReadOnlyFramework, _FieldWriteOnlyFramework)
 from .base_register import BaseReg, BaseRegArray, RegisterWriteVerifyError
 from .callbacks import AsyncCallbackSet
@@ -86,7 +86,7 @@ class AsyncReg(BaseReg,
                          inst_name=inst_name, parent=parent)
 
     @property
-    def _callbacks(self) -> Union[AsyncCallbackSet]:
+    def _callbacks(self) -> AsyncCallbackSet:
         # pylint: disable=protected-access
         if self.parent is None:
             raise RuntimeError('Parent must be set')
@@ -941,8 +941,10 @@ class AsyncRegArray(BaseRegArray[AsyncRegArrayElementType], ABC):
 
         raise TypeError(f'unhandled parent callback type: {type(self.parent._callbacks)}')
 
-
-class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnly], ABC):
+# pylint: disable-next=invalid-name
+RegAsyncReadOnlyArrayElementType = TypeVar('RegAsyncReadOnlyArrayElementType',
+                                           bound=RegAsyncReadOnly)
+class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnlyArrayElementType], ABC):
     """
     base class for a array of async read only registers
     """
@@ -956,7 +958,7 @@ class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                          tuple[RegAsyncReadOnly, ...]]] = None):
+                                          tuple[RegAsyncReadOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (AsyncRegFile, AsyncAddressMap,
                                    MemoryAsyncReadOnly,
@@ -997,8 +999,10 @@ class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnly], ABC):
         return False
     # pylint: enable=duplicate-code
 
-
-class RegAsyncWriteOnlyArray(AsyncRegArray[RegAsyncWriteOnly], ABC):
+# pylint: disable-next=invalid-name
+RegAsyncWriteOnlyArrayElementType = TypeVar('RegAsyncWriteOnlyArrayElementType',
+                                           bound=RegAsyncWriteOnly)
+class RegAsyncWriteOnlyArray(AsyncRegArray[RegAsyncWriteOnlyArrayElementType], ABC):
     """
     base class for a array of async write only registers
     """
@@ -1013,7 +1017,7 @@ class RegAsyncWriteOnlyArray(AsyncRegArray[RegAsyncWriteOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                                          tuple[RegAsyncWriteOnly, ...]]] = None):
+                                          tuple[RegAsyncWriteOnlyArrayElementType, ...]]] = None):
 
         if not isinstance(parent, (AsyncRegFile, AsyncAddressMap,
                                    MemoryAsyncWriteOnly, MemoryAsyncReadWrite)):
@@ -1050,8 +1054,10 @@ class RegAsyncWriteOnlyArray(AsyncRegArray[RegAsyncWriteOnly], ABC):
     def _is_writeable(self) -> bool:
         return True
 
-
-class RegAsyncReadWriteArray(AsyncRegArray[RegAsyncReadWrite], ABC):
+# pylint: disable-next=invalid-name
+RegAsyncReadWriteArrayElementType = TypeVar('RegAsyncReadWriteArrayElementType',
+                                           bound=RegAsyncReadWrite)
+class RegAsyncReadWriteArray(AsyncRegArray[RegAsyncReadWriteArrayElementType], ABC):
     """
     base class for a array of read and write registers
     """
@@ -1065,7 +1071,7 @@ class RegAsyncReadWriteArray(AsyncRegArray[RegAsyncReadWrite], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...]],
-                                          tuple[RegAsyncReadWrite]]] = None):
+                                          tuple[RegAsyncReadWriteArrayElementType]]] = None):
 
         if not isinstance(parent, (AsyncRegFile, AsyncAddressMap, MemoryAsyncReadWrite)):
             raise TypeError('parent should be either AsyncRegFile, AsyncAddressMap, '
@@ -1311,7 +1317,7 @@ class FieldAsyncReadWrite(FieldAsyncReadOnly[FieldType], FieldAsyncWriteOnly[Fie
         return cast(RegAsyncReadWrite, self.parent)
 
 
-class FieldEnumAsyncReadWrite(FieldAsyncReadWrite[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumAsyncReadWrite(FieldAsyncReadWrite[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for an async read/write register field with an enumerated value
     """
@@ -1327,14 +1333,14 @@ class FieldEnumAsyncReadWrite(FieldAsyncReadWrite[FieldType], FieldEnum[FieldTyp
         return cast(RegAsyncReadWrite, self.parent)
 
 
-class FieldEnumAsyncReadOnly(FieldAsyncReadOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumAsyncReadOnly(FieldAsyncReadOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for an async read only register field with an enumerated value
     """
     __slots__: list[str] = []
 
 
-class FieldEnumAsyncWriteOnly(FieldAsyncWriteOnly[FieldType], FieldEnum[FieldType], ABC):
+class FieldEnumAsyncWriteOnly(FieldAsyncWriteOnly[EnumFieldType], FieldEnum[EnumFieldType], ABC):
     """
     class for an async write only register field with an enumerated value
     """

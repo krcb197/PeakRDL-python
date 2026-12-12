@@ -22,7 +22,7 @@ memories
 import sys
 from abc import ABC
 from collections.abc import Iterable, Iterator
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING, Optional, Union, TypeVar
 
 from .base import IterationClassification, Node, NodeArray
 from .callbacks import NormalCallbackSet
@@ -421,8 +421,9 @@ class MemoryReadWrite(MemoryReadOnly, MemoryWriteOnly, ABC):
 
     __slots__: list[str] = []
 
-
-class MemoryReadOnlyArray(NodeArray[MemoryReadOnly], ABC):
+# pylint: disable-next=invalid-name
+MemoryReadOnlyArrayElementType = TypeVar('MemoryReadOnlyArrayElementType', bound=MemoryReadOnly)
+class MemoryReadOnlyArray(NodeArray[MemoryReadOnlyArrayElementType], ABC):
     """
     base class for an array of read only memories
     """
@@ -437,7 +438,7 @@ class MemoryReadOnlyArray(NodeArray[MemoryReadOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[MemoryReadOnly, ...]]] = None
+                 tuple[MemoryReadOnlyArrayElementType, ...]]] = None
                  ):
 
         if not isinstance(parent, AddressMap):
@@ -447,8 +448,9 @@ class MemoryReadOnlyArray(NodeArray[MemoryReadOnly], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
-
-class MemoryWriteOnlyArray(NodeArray[MemoryWriteOnly], ABC):
+# pylint: disable-next=invalid-name
+MemoryWriteOnlyArrayElementType = TypeVar('MemoryWriteOnlyArrayElementType', bound=MemoryWriteOnly)
+class MemoryWriteOnlyArray(NodeArray[MemoryWriteOnlyArrayElementType], ABC):
     """
     base class for an array of write only memories
     """
@@ -463,7 +465,7 @@ class MemoryWriteOnlyArray(NodeArray[MemoryWriteOnly], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[MemoryWriteOnly, ...]]] = None
+                 tuple[MemoryWriteOnlyArrayElementType, ...]]] = None
                  ):
 
         if not isinstance(parent, AddressMap):
@@ -473,7 +475,10 @@ class MemoryWriteOnlyArray(NodeArray[MemoryWriteOnly], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
-class MemoryReadWriteArray(NodeArray[MemoryReadWrite], ABC):
+# pylint: disable-next=invalid-name
+MemoryReadWriteArrayElementType = TypeVar('MemoryReadWriteArrayElementType',
+                                          bound=MemoryReadWrite)
+class MemoryReadWriteArray(NodeArray[MemoryReadWriteArrayElementType], ABC):
     """
     base class for an array of read and write memories
     """
@@ -488,7 +493,7 @@ class MemoryReadWriteArray(NodeArray[MemoryReadWrite], ABC):
                  stride: int,
                  dimensions: tuple[int, ...],
                  elements: Optional[tuple[tuple[tuple[int, ...], ...],
-                 tuple[MemoryReadWrite, ...]]] = None):
+                 tuple[MemoryReadWriteArrayElementType, ...]]] = None):
 
         if not isinstance(parent, AddressMap):
             raise TypeError(f'parent should be either AddressMap got {type(parent)}')
