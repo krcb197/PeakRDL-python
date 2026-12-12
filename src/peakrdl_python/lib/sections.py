@@ -384,7 +384,7 @@ class AsyncAddressMap(AsyncSection, ABC):
 
         raise TypeError(f'unhandled parent callback type: {type(self.parent._callbacks)}')
 
-
+# pylint: disable-next=invalid-name
 AddressMapArrayElementType = TypeVar('AddressMapArrayElementType', bound=AddressMap)
 class AddressMapArray(NodeArray[AddressMapArrayElementType], ABC):
     """
@@ -410,6 +410,7 @@ class AddressMapArray(NodeArray[AddressMapArrayElementType], ABC):
                          parent=parent, address=address, stride=stride,
                          dimensions=dimensions, elements=elements)
 
+# pylint: disable-next=invalid-name
 AsyncAddressMapArrayElementType = TypeVar('AsyncAddressMapArrayElementType', bound=AsyncAddressMap)
 class AsyncAddressMapArray(NodeArray[AsyncAddressMap], ABC):
     """
@@ -542,6 +543,7 @@ class AsyncRegFile(AsyncSection, ABC):
 
         raise TypeError(f'unhandled parent callback type: {type(self.parent._callbacks)}')
 
+# pylint: disable-next=invalid-name
 RegFileArrayElementType = TypeVar('RegFileArrayElementType', bound=RegFile)
 class RegFileArray(NodeArray[RegFile], ABC):
     """
@@ -567,6 +569,7 @@ class RegFileArray(NodeArray[RegFile], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
+# pylint: disable-next=invalid-name
 AsyncRegFileArrayElementType = TypeVar('AsyncRegFileArrayElementType', bound=AsyncRegFile)
 class AsyncRegFileArray(NodeArray[AsyncRegFile], ABC):
     """

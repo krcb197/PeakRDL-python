@@ -306,6 +306,7 @@ class MemoryAsyncReadWrite(MemoryAsyncReadOnly, MemoryAsyncWriteOnly, ABC):
 
     __slots__: list[str] = []
 
+# pylint: disable-next=invalid-name
 MemoryAsyncReadOnlyArrayElementType = TypeVar('MemoryAsyncReadOnlyArrayElementType',
                                               bound=MemoryAsyncReadOnly)
 class MemoryAsyncReadOnlyArray(NodeArray[MemoryAsyncReadOnlyArrayElementType], ABC):
@@ -332,6 +333,7 @@ class MemoryAsyncReadOnlyArray(NodeArray[MemoryAsyncReadOnlyArrayElementType], A
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
+# pylint: disable-next=invalid-name
 MemoryAsyncWriteOnlyArrayElementType = TypeVar('MemoryAsyncWriteOnlyArrayElementType',
                                               bound=MemoryAsyncWriteOnly)
 class MemoryAsyncWriteOnlyArray(NodeArray[MemoryAsyncWriteOnlyArrayElementType], ABC):
@@ -359,6 +361,7 @@ class MemoryAsyncWriteOnlyArray(NodeArray[MemoryAsyncWriteOnlyArrayElementType],
                          stride=stride, dimensions=dimensions,
                          elements=elements)
 
+# pylint: disable-next=invalid-name
 MemoryAsyncReadWriteArrayElementType = TypeVar('MemoryAsyncReadWriteArrayElementType',
                                               bound=MemoryAsyncReadWrite)
 class MemoryAsyncReadWriteArray(NodeArray[MemoryAsyncReadWriteArrayElementType], ABC):

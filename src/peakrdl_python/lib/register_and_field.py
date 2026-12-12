@@ -882,6 +882,7 @@ class RegReadWrite(RegReadOnly, __RegWritable, ABC):
 ReadableRegister = Union[RegReadOnly, RegReadWrite]
 WritableRegister = Union[RegWriteOnly, RegReadWrite]
 
+# pylint: disable-next=invalid-name
 RegReadOnlyArrayElementType= TypeVar('RegReadOnlyArrayElementType', bound=RegReadOnly)
 class RegReadOnlyArray(RegArray[RegReadOnlyArrayElementType], ABC):
     """
@@ -932,6 +933,7 @@ class RegReadOnlyArray(RegArray[RegReadOnlyArrayElementType], ABC):
         # pylint: disable=duplicate-code
         return False
 
+# pylint: disable-next=invalid-name
 RegWriteOnlyArrayElementType= TypeVar('RegWriteOnlyArrayElementType', bound=RegWriteOnly)
 class RegWriteOnlyArray(RegArray[RegWriteOnlyArrayElementType], ABC):
     """
@@ -982,6 +984,7 @@ class RegWriteOnlyArray(RegArray[RegWriteOnlyArrayElementType], ABC):
         # pylint: disable=duplicate-code
         return True
 
+# pylint: disable-next=invalid-name
 RegReadWriteArrayElementType = TypeVar('RegReadWriteArrayElementType', bound=RegReadWrite)
 class RegReadWriteArray(RegArray[RegReadWrite], ABC):
     """

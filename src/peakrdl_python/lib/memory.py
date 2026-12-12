@@ -421,6 +421,7 @@ class MemoryReadWrite(MemoryReadOnly, MemoryWriteOnly, ABC):
 
     __slots__: list[str] = []
 
+# pylint: disable-next=invalid-name
 MemoryReadOnlyArrayElementType = TypeVar('MemoryReadOnlyArrayElementType', bound=MemoryReadOnly)
 class MemoryReadOnlyArray(NodeArray[MemoryReadOnlyArrayElementType], ABC):
     """
@@ -447,6 +448,7 @@ class MemoryReadOnlyArray(NodeArray[MemoryReadOnlyArrayElementType], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
+# pylint: disable-next=invalid-name
 MemoryWriteOnlyArrayElementType = TypeVar('MemoryWriteOnlyArrayElementType', bound=MemoryWriteOnly)
 class MemoryWriteOnlyArray(NodeArray[MemoryWriteOnlyArrayElementType], ABC):
     """
@@ -473,6 +475,7 @@ class MemoryWriteOnlyArray(NodeArray[MemoryWriteOnlyArrayElementType], ABC):
                          parent=parent, address=address,
                          stride=stride, dimensions=dimensions, elements=elements)
 
+# pylint: disable-next=invalid-name
 MemoryReadWriteArrayElementType = TypeVar('MemoryReadWriteArrayElementType',
                                           bound=MemoryReadWrite)
 class MemoryReadWriteArray(NodeArray[MemoryReadWriteArrayElementType], ABC):

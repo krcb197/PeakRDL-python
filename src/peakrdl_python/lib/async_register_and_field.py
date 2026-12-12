@@ -941,6 +941,7 @@ class AsyncRegArray(BaseRegArray[AsyncRegArrayElementType], ABC):
 
         raise TypeError(f'unhandled parent callback type: {type(self.parent._callbacks)}')
 
+# pylint: disable-next=invalid-name
 RegAsyncReadOnlyArrayElementType = TypeVar('RegAsyncReadOnlyArrayElementType',
                                            bound=RegAsyncReadOnly)
 class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnly], ABC):
@@ -998,6 +999,7 @@ class RegAsyncReadOnlyArray(AsyncRegArray[RegAsyncReadOnly], ABC):
         return False
     # pylint: enable=duplicate-code
 
+# pylint: disable-next=invalid-name
 RegAsyncWriteOnlyArrayElementType = TypeVar('RegAsyncWriteOnlyArrayElementType',
                                            bound=RegAsyncWriteOnly)
 class RegAsyncWriteOnlyArray(AsyncRegArray[RegAsyncWriteOnlyArrayElementType], ABC):
@@ -1052,6 +1054,7 @@ class RegAsyncWriteOnlyArray(AsyncRegArray[RegAsyncWriteOnlyArrayElementType], A
     def _is_writeable(self) -> bool:
         return True
 
+# pylint: disable-next=invalid-name
 RegAsyncReadWriteArrayElementType = TypeVar('RegAsyncReadWriteArrayElementType',
                                            bound=RegAsyncReadWrite)
 class RegAsyncReadWriteArray(AsyncRegArray[RegAsyncReadWriteArrayElementType], ABC):
