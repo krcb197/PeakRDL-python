@@ -986,7 +986,7 @@ class RegWriteOnlyArray(RegArray[RegWriteOnlyArrayElementType], ABC):
 
 # pylint: disable-next=invalid-name
 RegReadWriteArrayElementType = TypeVar('RegReadWriteArrayElementType', bound=RegReadWrite)
-class RegReadWriteArray(RegArray[RegReadWrite], ABC):
+class RegReadWriteArray(RegArray[RegReadWriteArrayElementType], ABC):
     """
     base class for a array of read and write registers
     """
