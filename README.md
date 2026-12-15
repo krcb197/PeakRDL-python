@@ -148,5 +148,9 @@ The read/write register class has similar feature:
 - A new `single_write` context manager that does not use a read before the write to set multiple field values in a single write with a configurable initial register state
 - A new `write_all_fields_without_read` method tht will write all the writable fields with the `write_initial_state` property to allow other bits in the register to be set if needed
 
+## 4.0.1
+
+This version introduced some fixes with multiple line `name` or `desc` which could also include
+a security risk when using SystemRDL.
 
 
