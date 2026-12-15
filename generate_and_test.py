@@ -188,10 +188,12 @@ if __name__ == '__main__':
         else:
             raise(RuntimeError('not a list'))
 
+    start_time = time.time()
     if CommandLineArgs.additional_file_RDL_file is not None:
         rdlc.compile_file(CommandLineArgs.additional_file_RDL_file)
     rdlc.compile_file(CommandLineArgs.root_RDL_file)
     spec = rdlc.elaborate(top_def_name=CommandLineArgs.root_node).top
+    print(f'compile and elaborate {time.time() - start_time}s')
 
     node_list = []
     for node in spec.descendants(unroll=True):
@@ -230,12 +232,17 @@ if __name__ == '__main__':
             cov = Coverage(source_pkgs=[f'generate_and_test_output.{CommandLineArgs.root_node}'] )
             cov.start()
 
+        start_time = time.time()
         reg_model_module = __import__( 'generate_and_test_output.' +
             CommandLineArgs.root_node + '.reg_model',
             globals(), locals(), ['RegModel'], 0)
+        print(f'regmodel import {time.time() - start_time}s')
+
+        start_time = time.time()
         sim_module = __import__( 'generate_and_test_output.' +
             CommandLineArgs.root_node + '.sim',
             globals(), locals(), ['Simulator'], 0)
+        print(f'simulator import {time.time() - start_time}s')
 
 
         dut_cls = getattr(reg_model_module, 'RegModel')
@@ -253,9 +260,13 @@ if __name__ == '__main__':
             callbackset_cls = getattr(peakrdl_python_package, 'NormalCallbackSet')
 
         sim_cls = getattr(sim_module, 'Simulator')
+        start_time = time.time()
         sim = sim_cls(address=0)
+        print(f'simulator instance {time.time() - start_time}s')
         dut = dut_cls(callbacks=callbackset_cls(read_callback=sim.read,
                                                 write_callback=sim.write))
+        start_time = time.time()
+        print(f'register model instance {time.time() - start_time}s')
 
         test_suite = TestSuite()
         test_suite.addTests(TestLoader().discover(
