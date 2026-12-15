@@ -94,7 +94,11 @@ def get_table_block(  node: Node, skip_systemrdl_name_and_desc_in_docstring:bool
             html_name = node.get_html_name()
             if html_name is None:
                 raise ValueError('html name should not be None')
-            name_rows = textwrap.wrap(html_name, width=88,
+            # the replacement of a triple quote is needed to prevent a triple quote in the
+            # systemRDL name field allowing the string to become executable code which can cause
+            # issues with code or a security issue at worst
+            name_rows = textwrap.wrap(html_name.replace("\"\"\"", "&quot&quot&quot"),
+                                      width=88,
                                       initial_indent="|              |      ",
                                       subsequent_indent="|              |      ")
             for name_row in name_rows:
@@ -107,7 +111,11 @@ def get_table_block(  node: Node, skip_systemrdl_name_and_desc_in_docstring:bool
             html_desc = node.get_html_desc()
             if html_desc is None:
                 raise ValueError('html name should not be None')
-            desc_rows = textwrap.wrap(html_desc, width=88,
+            # the replacement of a triple quote is needed to prevent a triple quote in the
+            # systemRDL desc field allowing the string to become executable code which can cause
+            # issues with code or a security issue at worst
+            desc_rows = textwrap.wrap(html_desc.replace("\"\"\"", "&quot&quot&quot"),
+                                      width=88,
                                       initial_indent="|              |      ",
                                       subsequent_indent="|              |      ")
             for desc_row in desc_rows:
