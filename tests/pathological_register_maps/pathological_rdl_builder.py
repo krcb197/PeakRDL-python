@@ -124,6 +124,8 @@ class PathologicalFieldInstance(_PathologicalInstance):
         if random.randint(0, 1) == 1:
             self.encoding = PathologicalFieldEncoding(width=self.width)
 
+total_registers = 0
+
 @dataclass
 class PathologicalRegisterInstance(_PathologicalInstance):
 
@@ -139,6 +141,10 @@ class PathologicalRegisterInstance(_PathologicalInstance):
             bits_left -= width_next_field
             yield PathologicalFieldInstance(name=next(field_name), width=width_next_field,
                                             name_prefix=self.child_prefix)
+
+    def __post_init__(self):
+        global total_registers
+        total_registers += 1
 
 @dataclass
 class PathologicalMemoryInstance(_PathologicalInstanceWithRegisters):
@@ -200,7 +206,7 @@ class PathologicalRDL:
         template_context = {
             'top_level_addrmap_name' : addrmap_name,
             'registers' : ( next(reg_gen) for _ in range(10) ),
-            'addrmaps' : ( next(addrmap_gen) for _ in range(10) ),
+            'addrmaps' : ( next(addrmap_gen) for _ in range(500) ),
             'memories' : ( next(memory_gen) for _ in range(10) )
         }
 
@@ -249,3 +255,5 @@ if __name__ == '__main__':
     generator = PathologicalRDL()
     generator.export_code(CommandLineArgs.output_filename,
                           addrmap_name=CommandLineArgs.addrmap_name)
+
+    print(f'Total registers: {total_registers}')
